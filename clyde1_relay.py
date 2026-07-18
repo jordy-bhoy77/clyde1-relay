@@ -3,6 +3,7 @@ import subprocess
 
 app = Flask(__name__)
 
+# Clyde 1 live source
 CLYDE1_SOURCE = "https://stream.planetradio.co.uk/clyde1/live.m3u8"
 
 @app.route("/clyde1")
@@ -21,7 +22,7 @@ def clyde1():
         "-ac", "2",
         "-b:a", "128k",
         "-f", "mp3",
-        "-"
+        "pipe:1"  # sends audio directly to the browser
     ]
 
     process = subprocess.Popen(
@@ -42,3 +43,4 @@ def clyde1():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
+
