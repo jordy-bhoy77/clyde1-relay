@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: clyde1-relay
+    env: python
+    buildCommand: |
+      apt-get update && apt-get install -y ffmpeg
+      pip install -r requirements.txt
+    startCommand: python clyde1_relay.py
+    plan: free
